@@ -90,7 +90,12 @@ const salesFramework = [
   ["اعرض", "أرسل الديمو، وضّح أن السعر 35 ألف دينار، وخلي صاحب المحل يشوف التجربة بنفسه."],
 ];
 
-export default function Home() {
+export default async function Home({ searchParams }: PageProps<"/">) {
+  const application = (await searchParams).application;
+  const initialStatus = application === "success" || application === "error" || application === "invalid"
+    ? application === "invalid" ? "validation" : application
+    : "idle";
+
   return (
     <main className="overflow-hidden">
       <header className="relative z-20 mx-auto flex h-18 max-w-7xl items-center justify-between px-5 lg:px-8">
@@ -408,7 +413,7 @@ export default function Home() {
             </div>
           </div>
           <div className="rounded-2xl border bg-background p-5 shadow-[0_24px_70px_rgba(37,54,90,.08)] sm:p-8 lg:p-10">
-            <ApplicationForm />
+            <ApplicationForm initialStatus={initialStatus} />
           </div>
         </div>
       </section>

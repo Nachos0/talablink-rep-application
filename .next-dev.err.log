@@ -1,18 +1,20 @@
 [browser] Base UI: A component that acts as a button expected a native <button> because the `nativeButton` prop is true. Rendering a non-<button> removes native button semantics, which can impact forms and accessibility. Use a real <button> in the `render` prop, or set `nativeButton` to `false`.
-    at Button (about://React/Server/C:%5CUsers%5CAdministrator%5CProjects%5Capp%5C.next%5Cdev%5Cserver%5Cchunks%5Cssr%5C%5Broot-of-the-server%5D__16r_ucu._.js?48:272:263)
-    at Home (about://React/Server/C:%5CUsers%5CAdministrator%5CProjects%5Capp%5C.next%5Cdev%5Cserver%5Cchunks%5Cssr%5C%5Broot-of-the-server%5D__16r_ucu._.js?4:497:272) 
+    at Button (about://React/Server/C:%5CUsers%5CAdministrator%5CProjects%5Capp%5C.next%5Cdev%5Cserver%5Cchunks%5Cssr%5C%5Broot-of-the-server%5D__16r_ucu._.js?71:272:263)
+    at Home (about://React/Server/C:%5CUsers%5CAdministrator%5CProjects%5Capp%5C.next%5Cdev%5Cserver%5Cchunks%5Cssr%5C%5Broot-of-the-server%5D__16r_ucu._.js?6:499:272) 
 [browser] Base UI: A component that acts as a button expected a native <button> because the `nativeButton` prop is true. Rendering a non-<button> removes native button semantics, which can impact forms and accessibility. Use a real <button> in the `render` prop, or set `nativeButton` to `false`.
-    at Button (about://React/Server/C:%5CUsers%5CAdministrator%5CProjects%5Capp%5C.next%5Cdev%5Cserver%5Cchunks%5Cssr%5C%5Broot-of-the-server%5D__16r_ucu._.js?48:272:263)
-    at Home (about://React/Server/C:%5CUsers%5CAdministrator%5CProjects%5Capp%5C.next%5Cdev%5Cserver%5Cchunks%5Cssr%5C%5Broot-of-the-server%5D__16r_ucu._.js?8:575:288) 
+    at Button (about://React/Server/C:%5CUsers%5CAdministrator%5CProjects%5Capp%5C.next%5Cdev%5Cserver%5Cchunks%5Cssr%5C%5Broot-of-the-server%5D__16r_ucu._.js?71:272:263)
+    at Home (about://React/Server/C:%5CUsers%5CAdministrator%5CProjects%5Capp%5C.next%5Cdev%5Cserver%5Cchunks%5Cssr%5C%5Broot-of-the-server%5D__16r_ucu._.js?10:577:288) 
 [browser] Base UI: A component that acts as a button expected a native <button> because the `nativeButton` prop is true. Rendering a non-<button> removes native button semantics, which can impact forms and accessibility. Use a real <button> in the `render` prop, or set `nativeButton` to `false`.
-    at Button (about://React/Server/C:%5CUsers%5CAdministrator%5CProjects%5Capp%5C.next%5Cdev%5Cserver%5Cchunks%5Cssr%5C%5Broot-of-the-server%5D__16r_ucu._.js?48:272:263)
-    at Home (about://React/Server/C:%5CUsers%5CAdministrator%5CProjects%5Capp%5C.next%5Cdev%5Cserver%5Cchunks%5Cssr%5C%5Broot-of-the-server%5D__16r_ucu._.js?10:600:288) 
-[browser] Base UI: A component that acts as a button expected a native <button> because the `nativeButton` prop is true. Rendering a non-<button> removes native button semantics, which can impact forms and accessibility. Use a real <button> in the `render` prop, or set `nativeButton` to `false`.
-    at Button (about://React/Server/C:%5CUsers%5CAdministrator%5CProjects%5Capp%5C.next%5Cdev%5Cserver%5Cchunks%5Cssr%5C%5Broot-of-the-server%5D__16r_ucu._.js?48:272:263)
-    at Home (about://React/Server/C:%5CUsers%5CAdministrator%5CProjects%5Capp%5C.next%5Cdev%5Cserver%5Cchunks%5Cssr%5C%5Broot-of-the-server%5D__16r_ucu._.js?4:497:272) 
-[browser] Base UI: A component that acts as a button expected a native <button> because the `nativeButton` prop is true. Rendering a non-<button> removes native button semantics, which can impact forms and accessibility. Use a real <button> in the `render` prop, or set `nativeButton` to `false`.
-    at Button (about://React/Server/C:%5CUsers%5CAdministrator%5CProjects%5Capp%5C.next%5Cdev%5Cserver%5Cchunks%5Cssr%5C%5Broot-of-the-server%5D__16r_ucu._.js?48:272:263)
-    at Home (about://React/Server/C:%5CUsers%5CAdministrator%5CProjects%5Capp%5C.next%5Cdev%5Cserver%5Cchunks%5Cssr%5C%5Broot-of-the-server%5D__16r_ucu._.js?8:575:288) 
-[browser] Base UI: A component that acts as a button expected a native <button> because the `nativeButton` prop is true. Rendering a non-<button> removes native button semantics, which can impact forms and accessibility. Use a real <button> in the `render` prop, or set `nativeButton` to `false`.
-    at Button (about://React/Server/C:%5CUsers%5CAdministrator%5CProjects%5Capp%5C.next%5Cdev%5Cserver%5Cchunks%5Cssr%5C%5Broot-of-the-server%5D__16r_ucu._.js?48:272:263)
-    at Home (about://React/Server/C:%5CUsers%5CAdministrator%5CProjects%5Capp%5C.next%5Cdev%5Cserver%5Cchunks%5Cssr%5C%5Broot-of-the-server%5D__16r_ucu._.js?10:600:288) 
+    at Button (about://React/Server/C:%5CUsers%5CAdministrator%5CProjects%5Capp%5C.next%5Cdev%5Cserver%5Cchunks%5Cssr%5C%5Broot-of-the-server%5D__16r_ucu._.js?71:272:263)
+    at Home (about://React/Server/C:%5CUsers%5CAdministrator%5CProjects%5Capp%5C.next%5Cdev%5Cserver%5Cchunks%5Cssr%5C%5Broot-of-the-server%5D__16r_ucu._.js?12:602:288) 
+⚠ Blocked cross-origin request to Next.js dev resource /_next/webpack-hmr from "192.168.10.176".
+Cross-origin access to Next.js dev resources is blocked by default for safety.
+
+To allow this host in development, add it to "allowedDevOrigins" in next.config.js and restart the dev server:
+
+// next.config.js
+module.exports = {
+  allowedDevOrigins: ['192.168.10.176'],
+}
+
+Read more: https://nextjs.org/docs/app/api-reference/config/next-config-js/allowedDevOrigins

@@ -1,11 +1,17 @@
 import { z } from "zod";
 
 const required = (message: string) => z.string().trim().min(1, message);
+const toNumber = (value: string) =>
+  Number(
+    value
+      .replace(/[٠-٩]/g, (digit) => String(digit.charCodeAt(0) - 0x0660))
+      .replace(/[۰-۹]/g, (digit) => String(digit.charCodeAt(0) - 0x06f0)),
+  );
 
 export const applicationSchema = z.object({
   fullName: required("اكتب اسمك الكامل"),
   age: required("اكتب عمرك").refine((value) => {
-    const age = Number(value);
+    const age = toNumber(value);
     return Number.isInteger(age) && age >= 16 && age <= 70;
   }, "اكتب عمراً صحيحاً"),
   city: required("اكتب محافظتك أو مدينتك"),

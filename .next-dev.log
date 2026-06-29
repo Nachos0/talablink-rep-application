@@ -5,13 +5,16 @@
 ▲ Next.js 16.2.9 (Turbopack)
 - Local:         http://localhost:3000
 - Network:       http://192.168.10.176:3000
-✓ Ready in 526ms
+- Environments: .env
+✓ Ready in 510ms
 Creating turbopack project { dir: 'C:\\Users\\Administrator\\Projects\\app', testMode: true }
 
- GET / 200 in 1123ms (next.js: 226ms, application-code: 897ms)
-  Reload env: .env
- GET / 200 in 331ms (next.js: 65ms, application-code: 267ms)
-  Reload env: .env
- GET / 200 in 197ms (next.js: 46ms, application-code: 152ms)
- GET / 200 in 402ms (next.js: 4ms, application-code: 398ms)
-[?25h
+ GET / 200 in 1862ms (next.js: 504ms, application-code: 1359ms)
+ GET / 200 in 1882ms (next.js: 742ms, application-code: 1140ms)
+ GET /?fresh=20260629 200 in 295ms (next.js: 5ms, application-code: 290ms)
+ GET /?fullName=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7+%D8%A7%D9%86%D8%A7+%D8%A7%D8%B3%D8%AA%D8%B9%D9%85%D9%84+%D9%87%D8%B0%D8%A7+&age=22&city=New+York&whatsapp=07716388488&socialAccount=&strongestCity=%D8%A8%D8%B5%D8%B1%D8%A9&salesExperience=%D9%84%D8%A7%D8%8C+%D8%A8%D8%B3+%D8%A3%D8%AA%D8%B9%D9%84%D9%85+%D8%A8%D8%B3%D8%B1%D8%B9%D8%A9&dailyTime=3%E2%80%934+%D8%B3%D8%A7%D8%B9%D8%A7%D8%AA&canMessage30=%D9%85%D9%85%D9%83%D9%86&salesMessage=You+Y+me+dice+que+le+va+hacer+el+pago+&whyJoin=You+Y+to+no+se+como+te+&website= 200 in 241ms (next.js: 4ms, application-code: 238ms)
+ GET /?fullName=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7+%D8%A7%D9%86%D8%A7+%D8%A7%D8%B3%D8%AA%D8%B9%D9%85%D9%84+%D9%87%D8%B0%D8%A7+&age=22&city=New+York&whatsapp=07716388488&socialAccount=&strongestCity=%D8%A8%D8%B5%D8%B1%D8%A9&salesExperience=%D9%84%D8%A7%D8%8C+%D8%A8%D8%B3+%D8%A3%D8%AA%D8%B9%D9%84%D9%85+%D8%A8%D8%B3%D8%B1%D8%B9%D8%A9&dailyTime=3%E2%80%934+%D8%B3%D8%A7%D8%B9%D8%A7%D8%AA&canMessage30=%D9%85%D9%85%D9%83%D9%86&salesMessage=You+Y+me+dice+que+le+va+hacer+el+pago+&whyJoin=You+Y+to+no+se+como+te+&website= 200 in 232ms (next.js: 4ms, application-code: 228ms)
+ GET / 200 in 252ms (next.js: 4ms, application-code: 249ms)
+ GET / 200 in 225ms (next.js: 4ms, application-code: 221ms)
+ POST /api/apply 303 in 3.5s (next.js: 116ms, application-code: 3.4s)
+ GET /?application=success 200 in 253ms (next.js: 4ms, application-code: 249ms)

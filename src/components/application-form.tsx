@@ -33,8 +33,10 @@ const agreements = [
 const fieldClass =
   "h-12 rounded-xl border-input bg-white px-4 text-base shadow-none transition-[border-color,box-shadow] duration-200 focus-visible:border-primary focus-visible:ring-primary/15";
 
-export function ApplicationForm() {
-  const [status, setStatus] = useState<"idle" | "success" | "error">("idle");
+type Status = "idle" | "validation" | "success" | "error";
+
+export function ApplicationForm({ initialStatus = "idle" }: { initialStatus?: Status }) {
+  const [status, setStatus] = useState<Status>(initialStatus);
   const {
     register,
     handleSubmit,
@@ -44,6 +46,7 @@ export function ApplicationForm() {
     formState: { errors, isSubmitting },
   } = useForm<ApplicationInput>({
     resolver: zodResolver(applicationSchema),
+    shouldFocusError: false,
     defaultValues: {
       socialAccount: "",
       website: "",
@@ -57,23 +60,29 @@ export function ApplicationForm() {
 
   const values = useWatch({ control });
   const selectedNiches = values.niches ?? [];
+  const validationMessages = [...new Set(Object.values(errors).flatMap((error) =>
+    typeof error?.message === "string" ? [error.message] : [],
+  ))];
 
-  const submit = handleSubmit(async (data) => {
-    if (isSubmitting) return;
-    setStatus("idle");
-    try {
-      const response = await fetch("/api/apply", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(data),
-      });
-      if (!response.ok) throw new Error("Request failed");
-      setStatus("success");
-      reset();
-    } catch {
-      setStatus("error");
-    }
-  });
+  const submit = handleSubmit(
+    async (data) => {
+      if (isSubmitting) return;
+      setStatus("idle");
+      try {
+        const response = await fetch("/api/apply", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(data),
+        });
+        if (!response.ok) throw new Error("Request failed");
+        setStatus("success");
+        reset();
+      } catch {
+        setStatus("error");
+      }
+    },
+    () => setStatus("validation"),
+  );
 
   const errorFor = (name: keyof ApplicationInput) => {
     const message = errors[name]?.message;
@@ -81,7 +90,7 @@ export function ApplicationForm() {
   };
 
   return (
-    <form onSubmit={submit} noValidate className="space-y-8">
+    <form action="/api/apply" method="post" onSubmit={submit} noValidate className="space-y-8">
       <div className="grid gap-5 md:grid-cols-2">
         <Field label="الاسم الكامل" error={errorFor("fullName")}>
           <Input {...register("fullName")} className={fieldClass} autoComplete="name" />
@@ -120,6 +129,8 @@ export function ApplicationForm() {
             return (
               <label key={niche} className="flex min-h-12 cursor-pointer items-center gap-3 rounded-xl border bg-white px-4 py-3 text-sm transition-colors hover:border-primary/40">
                 <Checkbox
+                  name="niches"
+                  value={niche}
                   checked={checked}
                   onCheckedChange={(value) =>
                     setValue("niches", value ? [...selectedNiches, niche] : selectedNiches.filter((item) => item !== niche), {
@@ -149,6 +160,8 @@ export function ApplicationForm() {
           <div key={name}>
             <label className="flex cursor-pointer items-start gap-3 rounded-xl bg-white/80 p-3 text-sm leading-7">
               <Checkbox
+                name={name}
+                value="true"
                 checked={values[name] ?? false}
                 onCheckedChange={(value) => setValue(name, value === true, { shouldValidate: true })}
                 className="mt-1"
@@ -165,6 +178,22 @@ export function ApplicationForm() {
         <Input id="website" {...register("website")} tabIndex={-1} autoComplete="off" />
       </div>
 
+      <Button type="submit" formAction="/api/apply" formMethod="post" size="lg" disabled={isSubmitting} className="h-14 w-full rounded-xl text-base font-bold shadow-[0_10px_28px_rgba(37,87,214,.22)] transition-[transform,box-shadow] active:scale-[.98]">
+        <PaperPlaneTiltIcon size={20} weight="fill" />
+        {isSubmitting ? "جاري إرسال الطلب..." : "إرسال الطلب"}
+      </Button>
+
+      {status === "validation" && (
+        <div role="alert" className="flex gap-3 rounded-xl border border-amber-300 bg-amber-50 p-4 text-sm leading-7 text-amber-950">
+          <WarningCircleIcon size={22} weight="fill" className="mt-0.5 shrink-0" />
+          <div>
+            <p className="font-bold">الطلب لم يُرسل لأن:</p>
+            {validationMessages.length > 0
+              ? <ul className="mt-1 list-disc ps-5">{validationMessages.map((message) => <li key={message}>{message}</li>)}</ul>
+              : <p>تأكد من إكمال كل الحقول المطلوبة ثم حاول مرة ثانية.</p>}
+          </div>
+        </div>
+      )}
       {status === "success" && (
         <div role="status" className="flex gap-3 rounded-xl border border-primary/20 bg-primary/7 p-4 text-sm leading-7 text-primary">
           <CheckCircleIcon size={24} weight="fill" className="mt-0.5 shrink-0" />
@@ -177,11 +206,6 @@ export function ApplicationForm() {
           صار خطأ أثناء الإرسال. جرّب مرة ثانية.
         </div>
       )}
-
-      <Button type="submit" size="lg" disabled={isSubmitting} className="h-14 w-full rounded-xl text-base font-bold shadow-[0_10px_28px_rgba(37,87,214,.22)] transition-[transform,box-shadow] active:scale-[.98]">
-        <PaperPlaneTiltIcon size={20} weight="fill" />
-        {isSubmitting ? "جاري إرسال الطلب..." : "إرسال الطلب"}
-      </Button>
     </form>
   );
 }
