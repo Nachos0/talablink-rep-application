@@ -1,21 +1,17 @@
 import { z } from "zod";
 
 const required = (message: string) => z.string().trim().min(1, message);
-const toNumber = (value: string) =>
-  Number(
-    value
-      .replace(/[٠-٩]/g, (digit) => String(digit.charCodeAt(0) - 0x0660))
-      .replace(/[۰-۹]/g, (digit) => String(digit.charCodeAt(0) - 0x06f0)),
-  );
+const digits = (value: string) =>
+  value.replace(/[٠-٩۰-۹]/g, digit => String(digit.charCodeAt(0) & 15));
 
 export const applicationSchema = z.object({
   fullName: required("اكتب اسمك الكامل"),
   age: required("اكتب عمرك").refine((value) => {
-    const age = toNumber(value);
+    const age = Number(digits(value));
     return Number.isInteger(age) && age >= 16 && age <= 70;
   }, "اكتب عمراً صحيحاً"),
   city: required("اكتب محافظتك أو مدينتك"),
-  whatsapp: required("اكتب رقم واتساب").min(8, "تأكد من رقم واتساب"),
+  whatsapp: required("اكتب رقم واتساب").transform(value => digits(value).replace(/[ ()-]/g, "")).pipe(z.string().regex(/^\+?[0-9]{8,15}$/, "تأكد من رقم واتساب")),
   socialAccount: z.string().trim(),
   salesExperience: required("اختر مستوى خبرتك"),
   dailyTime: required("اختر الوقت المتاح"),

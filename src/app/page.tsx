@@ -1,3 +1,4 @@
+import Image from "next/image";
 import {
   ArrowLeftIcon,
   ArrowUpLeftIcon,
@@ -7,7 +8,6 @@ import {
   ClipboardTextIcon,
   CoinsIcon,
   DeviceMobileIcon,
-  InstagramLogoIcon,
   LinkSimpleIcon,
   MoneyIcon,
   PaperPlaneTiltIcon,
@@ -16,7 +16,6 @@ import {
   QrCodeIcon,
   ShieldCheckIcon,
   ShoppingBagOpenIcon,
-  StorefrontIcon,
   TargetIcon,
   UserPlusIcon,
   WhatsappLogoIcon,
@@ -104,31 +103,28 @@ export default async function Home({ searchParams }: PageProps<"/">) {
           <span className="font-bold">رابط طلب</span>
           <span className="hidden font-mono text-[11px] text-muted-foreground sm:inline">TalabLink</span>
         </a>
-        <Button render={<a href="#apply" />} className="h-10 rounded-xl px-4 font-bold">
+        <Button nativeButton={false} render={<a href="#apply" />} className="h-10 rounded-xl px-4 font-bold">
           قدّم الآن
           <ArrowLeftIcon />
         </Button>
       </header>
 
       <section className="relative mx-auto grid min-h-[calc(100dvh-4.5rem)] max-w-7xl items-center gap-12 px-5 py-10 lg:grid-cols-[1.05fr_.95fr] lg:px-8 lg:py-14">
-        <div className="absolute -left-24 top-6 -z-10 h-80 w-80 rounded-full bg-primary/8 blur-3xl" />
         <div className="max-w-2xl">
-          <Badge className="hero-enter mb-5 h-8 rounded-lg bg-primary/9 px-3 text-primary">
-            فرصتك تشتغل من موبايلك
-          </Badge>
+          <p className="hero-enter mb-5 font-bold text-primary">فريق المبيعات · العراق</p>
           <h1 className="hero-enter text-[clamp(2.65rem,6vw,5.6rem)] font-black leading-[1.16] tracking-[-.055em]">
-            اشتغل أونلاين كمندوب مبيعات
+            اشتغل مندوب مبيعات
             <span className="block text-primary">مع رابط طلب</span>
           </h1>
           <p className="hero-enter mt-6 max-w-xl text-base leading-8 text-muted-foreground sm:text-lg">
-            راسل المحلات وصفحات الإنستا، عرّفهم بالخدمة، وخذ عمولتك عن كل اشتراك مؤكد.
+            عرّف المحلات على كتالوگ رابط طلب. تحصل على ١٠٬٠٠٠ دينار عن كل اشتراك مؤكد، ونحوّل عمولتك كل أسبوع.
           </p>
           <div className="hero-enter mt-8 flex flex-wrap gap-3">
-            <Button render={<a href="#apply" />} size="lg" className="h-14 rounded-xl px-7 text-base font-bold shadow-[0_12px_30px_rgba(37,87,214,.24)]">
+            <Button nativeButton={false} render={<a href="#apply" />} size="lg" className="h-14 rounded-xl px-7 text-base font-bold">
               قدّم الآن
               <ArrowUpLeftIcon weight="bold" />
             </Button>
-            <Button render={<a href="#how" />} variant="outline" size="lg" className="h-14 rounded-xl bg-white/70 px-7 text-base">
+            <Button nativeButton={false} render={<a href="#how" />} variant="outline" size="lg" className="h-14 rounded-xl bg-white/70 px-7 text-base">
               شلون الشغل؟
             </Button>
           </div>
@@ -190,7 +186,7 @@ export default async function Home({ searchParams }: PageProps<"/">) {
               [WhatsappLogoIcon, "طلب واتساب جاهز"],
               [ClipboardTextIcon, "لوحة تعديل منتجات"],
             ].map(([Icon, label], index) => (
-              <div key={String(label)} className={`reveal flex min-h-40 flex-col justify-between rounded-2xl border border-white/70 p-5 shadow-[0_12px_32px_rgba(37,87,214,.07)] ${index === 0 ? "bg-primary text-white" : "bg-white"}`}>
+              <div key={String(label)} className={`reveal flex min-h-40 flex-col justify-between rounded-2xl border border-white/70 p-5 ${index === 0 ? "bg-primary text-white" : "bg-white"}`}>
                 <Icon size={29} weight="duotone" className={index === 0 ? "text-white" : "text-primary"} />
                 <strong className="max-w-36 leading-7">{String(label)}</strong>
               </div>
@@ -412,7 +408,7 @@ export default async function Home({ searchParams }: PageProps<"/">) {
               معلوماتك تُستخدم لمراجعة طلب التقديم فقط.
             </div>
           </div>
-          <div className="rounded-2xl border bg-background p-5 shadow-[0_24px_70px_rgba(37,54,90,.08)] sm:p-8 lg:p-10">
+          <div className="rounded-2xl border bg-background p-5 sm:p-8 lg:p-10">
             <ApplicationForm initialStatus={initialStatus} />
           </div>
         </div>
@@ -443,7 +439,7 @@ export default async function Home({ searchParams }: PageProps<"/">) {
 
 function Logo() {
   return (
-    <span className="relative grid size-9 place-items-center rounded-xl bg-primary text-white shadow-[0_6px_16px_rgba(37,87,214,.22)]" aria-hidden="true">
+    <span className="relative grid size-9 place-items-center rounded-xl bg-primary text-white" aria-hidden="true">
       <LinkSimpleIcon size={20} weight="bold" />
     </span>
   );
@@ -451,35 +447,17 @@ function Logo() {
 
 function CatalogPreview() {
   return (
-    <div className="hero-enter relative mx-auto w-full max-w-md lg:justify-self-end">
-      <div className="absolute -inset-5 -z-10 rotate-3 rounded-[2rem] border border-primary/10 bg-primary/5" />
-      <div className="overflow-hidden rounded-2xl border bg-white shadow-[0_30px_80px_rgba(37,54,90,.14)]">
-        <div className="flex items-center justify-between border-b px-5 py-4">
-          <div className="flex items-center gap-3">
-            <span className="grid size-10 place-items-center rounded-xl bg-[#111318] text-white"><StorefrontIcon size={20} /></span>
-            <div><strong className="block text-sm">متجر المدى</strong><span className="text-[11px] text-muted-foreground">كتالوگ الطلبات</span></div>
-          </div>
-          <Badge variant="secondary" className="h-7 rounded-lg"><InstagramLogoIcon /> @almada</Badge>
-        </div>
-        <div className="grid grid-cols-2 gap-3 p-4">
-          {[["#e6ebfa", "باقة يومية", "12,000"], ["#dce7e3", "باقة خاصة", "18,000"]].map(([color, title, price], index) => (
-            <div key={title} className="overflow-hidden rounded-xl border">
-              <div className="relative h-28" style={{ background: color }}>
-                <span className="absolute inset-4 rounded-[50%_44%_55%_40%] border-8 border-white/60 bg-white/40 shadow-inner" />
-                {index === 1 && <span className="absolute bottom-3 left-4 size-7 rounded-full bg-primary/80" />}
-              </div>
-              <div className="p-3"><strong className="text-xs">{title}</strong><p className="mt-1 font-mono text-xs text-primary">{price} IQD</p></div>
-            </div>
-          ))}
-        </div>
-        <div className="mx-4 mb-4 flex items-center justify-center gap-2 rounded-xl bg-[#1f9d58] py-3 text-sm font-bold text-white">
-          <WhatsappLogoIcon size={20} weight="fill" /> اطلب عبر واتساب
-        </div>
+    <figure className="hero-enter mx-auto w-full max-w-lg">
+      <div className="relative aspect-[5/4] overflow-hidden rounded-lg">
+        <Image src="/menu.png" alt="وجبة دجاج مشوي مع رز من المنيو التجريبي" fill sizes="(max-width: 600px) 90vw, 512px" className="object-cover" />
       </div>
-      <div className="absolute -bottom-6 -right-4 flex items-center gap-3 rounded-xl border bg-white p-3 shadow-[0_16px_40px_rgba(37,54,90,.12)] sm:-right-7">
-        <span className="grid size-9 place-items-center rounded-lg bg-primary/10 text-primary"><QrCodeIcon size={21} /></span>
-        <div><strong className="block text-xs">رابط واحد</strong><span className="text-[10px] text-muted-foreground">كل الطلبات بمكان</span></div>
-      </div>
-    </div>
+      <figcaption className="flex items-center justify-between gap-4 border-b py-4">
+        <div>
+          <p className="text-sm text-muted-foreground">مثال من كتالوگ مطعم</p>
+          <strong className="text-lg">دجاج مشوي بالزعفران</strong>
+        </div>
+        <span className="font-bold">١٨٬٠٠٠ د.ع</span>
+      </figcaption>
+    </figure>
   );
 }

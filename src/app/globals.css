@@ -83,10 +83,12 @@ body {
   animation-delay: 140ms;
 }
 
-.reveal {
-  animation: reveal linear both;
-  animation-timeline: view();
-  animation-range: entry 5% cover 24%;
+@supports (animation-timeline: view()) {
+  .reveal {
+    animation: reveal linear both;
+    animation-timeline: view();
+    animation-range: entry 5% cover 24%;
+  }
 }
 
 @keyframes hero-enter {
