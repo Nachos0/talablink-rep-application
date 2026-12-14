@@ -1,4 +1,3 @@
-import Image from "next/image";
 import {
   ArrowLeftIcon,
   ArrowUpLeftIcon,
@@ -97,9 +96,9 @@ export default async function Home({ searchParams }: PageProps<"/">) {
 
   return (
     <main className="overflow-hidden">
-      <header className="relative z-20 mx-auto flex h-18 max-w-7xl items-center justify-between px-5 lg:px-8">
+      <header className="relative z-20 mx-auto flex h-18 max-w-6xl items-center justify-between px-5 lg:px-8">
         <a href="#" className="flex items-center gap-3" aria-label="رابط طلب - الرئيسية">
-          <Logo />
+          
           <span className="font-bold">رابط طلب</span>
           <span className="hidden font-mono text-[11px] text-muted-foreground sm:inline">TalabLink</span>
         </a>
@@ -109,17 +108,17 @@ export default async function Home({ searchParams }: PageProps<"/">) {
         </Button>
       </header>
 
-      <section className="relative mx-auto grid min-h-[calc(100dvh-4.5rem)] max-w-7xl items-center gap-12 px-5 py-10 lg:grid-cols-[1.05fr_.95fr] lg:px-8 lg:py-14">
+      <section className="relative mx-auto grid max-w-6xl items-center gap-12 px-5 py-10 lg:grid-cols-[1.05fr_.95fr] lg:px-8 lg:py-14">
         <div className="max-w-2xl">
-          <p className="hero-enter mb-5 font-bold text-primary">فريق المبيعات · العراق</p>
-          <h1 className="hero-enter text-[clamp(2.65rem,6vw,5.6rem)] font-black leading-[1.16] tracking-[-.055em]">
+          <p className="mb-5 font-bold text-primary">فريق المبيعات · العراق</p>
+          <h1 className="text-[clamp(2.1rem,4.1vw,3.6rem)] font-bold leading-[1.16] tracking-[-.055em]">
             اشتغل مندوب مبيعات
             <span className="block text-primary">مع رابط طلب</span>
           </h1>
-          <p className="hero-enter mt-6 max-w-xl text-base leading-8 text-muted-foreground sm:text-lg">
+          <p className="mt-6 max-w-xl text-base leading-8 text-muted-foreground sm:text-lg">
             عرّف المحلات على كتالوگ رابط طلب. تحصل على ١٠٬٠٠٠ دينار عن كل اشتراك مؤكد، ونحوّل عمولتك كل أسبوع.
           </p>
-          <div className="hero-enter mt-8 flex flex-wrap gap-3">
+          <div className="mt-8 flex flex-wrap gap-3">
             <Button nativeButton={false} render={<a href="#apply" />} size="lg" className="h-14 rounded-xl px-7 text-base font-bold">
               قدّم الآن
               <ArrowUpLeftIcon weight="bold" />
@@ -130,11 +129,11 @@ export default async function Home({ searchParams }: PageProps<"/">) {
           </div>
         </div>
 
-        <CatalogPreview />
+        <CommissionExample />
       </section>
 
       <section className="border-y bg-white/75">
-        <div className="mx-auto grid max-w-7xl grid-cols-2 divide-x divide-x-reverse divide-border px-5 sm:grid-cols-4 lg:px-8">
+        <div className="mx-auto grid max-w-6xl grid-cols-2 divide-x divide-x-reverse divide-border px-5 sm:grid-cols-4 lg:px-8">
           {[
             ["10,000", "دينار لكل زبون", MoneyIcon],
             ["100%", "شغل من الموبايل", DeviceMobileIcon],
@@ -150,14 +149,14 @@ export default async function Home({ searchParams }: PageProps<"/">) {
         </div>
       </section>
 
-      <section id="how" className="mx-auto max-w-7xl px-5 py-24 lg:px-8 lg:py-32">
-        <div className="reveal max-w-2xl">
-          <h2 className="text-4xl font-black tracking-[-.04em] sm:text-5xl">شلون الشغل؟</h2>
+      <section id="how" className="mx-auto max-w-6xl px-5 py-14 lg:px-8 lg:py-20">
+        <div className="max-w-2xl">
+          <h2 className="text-3xl font-bold tracking-[-.04em] sm:text-4xl">شلون الشغل؟</h2>
           <p className="mt-4 leading-8 text-muted-foreground">أربع خطوات واضحة من التسجيل إلى استلام العمولة.</p>
         </div>
-        <div className="mt-14 grid gap-px overflow-hidden rounded-2xl border bg-border md:grid-cols-2">
+        <div className="mt-14 grid gap-px overflow-hidden rounded-sm border bg-border md:grid-cols-2">
           {steps.map(({ icon: Icon, title, body }, index) => (
-            <article key={title} className="reveal group relative bg-card p-6 sm:p-8">
+            <article key={title} className="group relative bg-card p-6 sm:p-8">
               <span className="absolute left-6 top-5 font-mono text-xs text-muted-foreground">0{index + 1}</span>
               <div className="mb-8 grid size-12 place-items-center rounded-xl bg-secondary text-primary transition-colors group-hover:bg-primary group-hover:text-white">
                 <Icon size={24} weight="duotone" />
@@ -169,11 +168,10 @@ export default async function Home({ searchParams }: PageProps<"/">) {
         </div>
       </section>
 
-      <section className="relative border-y bg-[#e9eefb]">
-        <div className="dot-grid absolute inset-y-0 left-0 w-1/2" />
-        <div className="relative mx-auto grid max-w-7xl gap-14 px-5 py-24 lg:grid-cols-[.9fr_1.1fr] lg:px-8 lg:py-32">
-          <div className="reveal">
-            <h2 className="max-w-xl text-4xl font-black leading-[1.3] tracking-[-.04em] sm:text-5xl">شنو الخدمة اللي راح تبيعها؟</h2>
+      <section className="relative border-y bg-secondary">
+        <div className="relative mx-auto grid max-w-6xl gap-14 px-5 py-14 lg:grid-cols-[.9fr_1.1fr] lg:px-8 lg:py-20">
+          <div >
+            <h2 className="max-w-xl text-3xl font-bold leading-[1.3] tracking-[-.04em] sm:text-4xl">شنو الخدمة اللي راح تبيعها؟</h2>
             <p className="mt-6 max-w-xl text-base leading-8 text-muted-foreground">
               رابط طلب يسوي للمحل كتالوگ مرتب: الزبون يشوف المنتجات والأسعار، يختار طلبه، وينفتح واتساب برسالة جاهزة.
               هيچ تقل أسئلة الدايركت وتترتب الطلبات.
@@ -186,7 +184,7 @@ export default async function Home({ searchParams }: PageProps<"/">) {
               [WhatsappLogoIcon, "طلب واتساب جاهز"],
               [ClipboardTextIcon, "لوحة تعديل منتجات"],
             ].map(([Icon, label], index) => (
-              <div key={String(label)} className={`reveal flex min-h-40 flex-col justify-between rounded-2xl border border-white/70 p-5 ${index === 0 ? "bg-primary text-white" : "bg-white"}`}>
+              <div key={String(label)} className={`flex min-h-40 flex-col justify-between rounded-sm border border-white/70 p-5 ${index === 0 ? "bg-primary text-white" : "bg-white"}`}>
                 <Icon size={29} weight="duotone" className={index === 0 ? "text-white" : "text-primary"} />
                 <strong className="max-w-36 leading-7">{String(label)}</strong>
               </div>
@@ -195,13 +193,13 @@ export default async function Home({ searchParams }: PageProps<"/">) {
         </div>
       </section>
 
-      <section className="mx-auto max-w-7xl px-5 py-24 lg:px-8 lg:py-32">
+      <section className="mx-auto max-w-6xl px-5 py-14 lg:px-8 lg:py-20">
         <div className="grid gap-14 lg:grid-cols-[.78fr_1.22fr]">
-          <div className="reveal lg:sticky lg:top-10 lg:self-start">
+          <div className="lg:sticky lg:top-10 lg:self-start">
             <Badge variant="outline" className="mb-5 h-8 rounded-lg border-primary/20 bg-primary/5 px-3 text-primary">
               افهم المنتج قبل ما تبيعه
             </Badge>
-            <h2 className="max-w-lg text-4xl font-black leading-[1.3] tracking-[-.04em] sm:text-5xl">
+            <h2 className="max-w-lg text-3xl font-bold leading-[1.3] tracking-[-.04em] sm:text-4xl">
               رابط طلب مو متجر جديد ولا بديل عن واتساب
             </h2>
             <p className="mt-6 max-w-lg leading-8 text-muted-foreground">
@@ -217,7 +215,7 @@ export default async function Home({ searchParams }: PageProps<"/">) {
             <div className="py-7 sm:flex sm:items-start sm:justify-between sm:gap-8">
               <div>
                 <span className="text-sm font-bold text-destructive">قبل رابط طلب</span>
-                <h3 className="mt-2 text-2xl font-black">الزبون يسأل، والمحل يعيد نفس الأجوبة</h3>
+                <h3 className="mt-2 text-2xl font-bold">الزبون يسأل، والمحل يعيد نفس الأجوبة</h3>
               </div>
               <ul className="mt-5 max-w-md space-y-3 text-sm leading-7 text-muted-foreground sm:mt-0">
                 <li>«شكد السعر؟» و«شنو المتوفر؟» تتكرر بالدايركت.</li>
@@ -228,7 +226,7 @@ export default async function Home({ searchParams }: PageProps<"/">) {
             <div className="border-y border-primary/20 bg-primary px-5 py-7 text-white sm:flex sm:items-start sm:justify-between sm:gap-8 sm:px-7">
               <div>
                 <span className="text-sm font-bold text-white/70">بعد رابط طلب</span>
-                <h3 className="mt-2 text-2xl font-black">الزبون يختار أولاً، ثم يرسل طلباً واضحاً</h3>
+                <h3 className="mt-2 text-2xl font-bold">الزبون يختار أولاً، ثم يرسل طلباً واضحاً</h3>
               </div>
               <ul className="mt-5 max-w-md space-y-3 text-sm leading-7 text-white/75 sm:mt-0">
                 <li>رابط واحد يجمع المنتجات والأسعار.</li>
@@ -237,10 +235,10 @@ export default async function Home({ searchParams }: PageProps<"/">) {
               </ul>
             </div>
             <div className="pt-9">
-              <h3 className="text-2xl font-black">تجربة الزبون خطوة بخطوة</h3>
+              <h3 className="text-2xl font-bold">تجربة الزبون خطوة بخطوة</h3>
               <div className="mt-7">
                 {customerJourney.map(([title, body], index) => (
-                  <div key={title} className="reveal grid grid-cols-[3rem_1fr] gap-4 border-t py-6">
+                  <div key={title} className="grid grid-cols-[3rem_1fr] gap-4 border-t py-6">
                     <span className="font-mono text-sm font-semibold text-primary">0{index + 1}</span>
                     <div>
                       <h4 className="font-bold">{title}</h4>
@@ -255,9 +253,9 @@ export default async function Home({ searchParams }: PageProps<"/">) {
       </section>
 
       <section className="border-y bg-white">
-        <div className="mx-auto max-w-7xl px-5 py-24 lg:px-8 lg:py-32">
-          <div className="reveal max-w-2xl">
-            <h2 className="text-4xl font-black leading-[1.3] tracking-[-.04em] sm:text-5xl">شنو يحصل المحل مقابل 35 ألف دينار؟</h2>
+        <div className="mx-auto max-w-6xl px-5 py-14 lg:px-8 lg:py-20">
+          <div className="max-w-2xl">
+            <h2 className="text-3xl font-bold leading-[1.3] tracking-[-.04em] sm:text-4xl">شنو يحصل المحل مقابل 35 ألف دينار؟</h2>
             <p className="mt-5 leading-8 text-muted-foreground">
               إنت تبيع حل كامل لترتيب عرض المنتجات واستلام الاختيارات، مو مجرد رابط فارغ.
             </p>
@@ -266,17 +264,17 @@ export default async function Home({ searchParams }: PageProps<"/">) {
           <div className="mt-12 grid gap-3 lg:grid-cols-[1.35fr_.65fr]">
             <div className="grid gap-3 sm:grid-cols-2">
               {packageFeatures.map(([Icon, title, body], index) => (
-                <article key={String(title)} className={`reveal min-h-48 rounded-2xl border p-6 ${index === 0 ? "border-primary/20 bg-[#e9eefb] sm:row-span-2 sm:min-h-full" : "bg-background"}`}>
+                <article key={String(title)} className={`min-h-48 rounded-sm border p-6 ${index === 0 ? "border-primary/20 bg-secondary sm:row-span-2 sm:min-h-full" : "bg-background"}`}>
                   <Icon size={27} weight="duotone" className="text-primary" />
                   <h3 className="mt-8 font-bold">{String(title)}</h3>
                   <p className="mt-2 text-sm leading-7 text-muted-foreground">{String(body)}</p>
                 </article>
               ))}
             </div>
-            <aside className="reveal flex min-h-80 flex-col justify-between rounded-2xl bg-foreground p-7 text-white sm:p-9">
+            <aside className="flex min-h-80 flex-col justify-between rounded-sm bg-foreground p-7 text-white sm:p-9">
               <div>
                 <span className="text-sm text-white/60">سعر الخدمة الذي تعرضه</span>
-                <p className="mt-3 text-5xl font-black tracking-[-.05em]">35,000</p>
+                <p className="mt-3 text-5xl font-bold tracking-[-.05em]">35,000</p>
                 <span className="mt-2 block text-sm text-white/60">دينار عراقي</span>
               </div>
               <div className="border-t border-white/15 pt-6 text-sm leading-7 text-white/70">
@@ -287,11 +285,11 @@ export default async function Home({ searchParams }: PageProps<"/">) {
         </div>
       </section>
 
-      <section className="mx-auto max-w-7xl px-5 py-24 lg:px-8 lg:py-32">
+      <section className="mx-auto max-w-6xl px-5 py-14 lg:px-8 lg:py-20">
         <div className="grid gap-14 lg:grid-cols-[.95fr_1.05fr]">
-          <div className="reveal">
+          <div >
             <TargetIcon size={34} weight="duotone" className="text-primary" />
-            <h2 className="mt-6 text-4xl font-black leading-[1.3] tracking-[-.04em]">منو الزبون المناسب للخدمة؟</h2>
+            <h2 className="mt-6 text-3xl font-bold leading-[1.3] tracking-[-.04em]">منو الزبون المناسب للخدمة؟</h2>
             <p className="mt-5 max-w-xl leading-8 text-muted-foreground">
               ركّز على بزنس يعرض منتجات أو خيارات كثيرة ويستقبل الطلبات بالرسائل. كلما كانت أسئلة الأسعار والتوفر تتكرر، تكون فائدة الكتالوگ أوضح.
             </p>
@@ -302,7 +300,7 @@ export default async function Home({ searchParams }: PageProps<"/">) {
             </div>
           </div>
 
-          <div className="reveal overflow-hidden rounded-2xl border bg-white">
+          <div className="overflow-hidden rounded-sm border bg-white">
             <div className="border-b bg-secondary/60 p-5 sm:p-6">
               <h3 className="font-bold">إشارات تخليك تعرف أن الصفحة مناسبة</h3>
             </div>
@@ -322,18 +320,18 @@ export default async function Home({ searchParams }: PageProps<"/">) {
       </section>
 
       <section className="bg-foreground text-white">
-        <div className="mx-auto max-w-7xl px-5 py-24 lg:px-8 lg:py-32">
+        <div className="mx-auto max-w-6xl px-5 py-14 lg:px-8 lg:py-20">
           <div className="grid gap-14 lg:grid-cols-[.72fr_1.28fr]">
-            <div className="reveal">
+            <div >
               <PackageIcon size={34} weight="duotone" className="text-[#86a8ff]" />
-              <h2 className="mt-6 text-4xl font-black leading-[1.3] tracking-[-.04em] sm:text-5xl">شلون تشرحها لصاحب المحل؟</h2>
+              <h2 className="mt-6 text-3xl font-bold leading-[1.3] tracking-[-.04em] sm:text-4xl">شلون تشرحها لصاحب المحل؟</h2>
               <p className="mt-5 max-w-md text-sm leading-8 text-white/60">
                 لا تحفظ كلاماً طويلاً. افهم الصفحة، اكتشف مشكلتها، واربط رابط طلب بالمشكلة الموجودة فعلاً.
               </p>
             </div>
-            <div className="grid gap-px overflow-hidden rounded-2xl bg-white/15 sm:grid-cols-2">
+            <div className="grid gap-px overflow-hidden rounded-sm bg-white/15 sm:grid-cols-2">
               {salesFramework.map(([title, body], index) => (
-                <div key={title} className="reveal bg-foreground p-6 sm:p-8">
+                <div key={title} className="bg-foreground p-6 sm:p-8">
                   <span className="font-mono text-xs text-[#86a8ff]">0{index + 1}</span>
                   <h3 className="mt-5 text-xl font-bold">{title}</h3>
                   <p className="mt-3 text-sm leading-7 text-white/60">{body}</p>
@@ -348,14 +346,14 @@ export default async function Home({ searchParams }: PageProps<"/">) {
               ["«عندي هايلايت للمنتجات»", "الهايلايت مفيد للعرض، بس الكتالوگ يجمع المنتج والسعر والاختيار والطلب برابط واحد قابل للتحديث."],
               ["«أخاف يكون استخدامه صعب»", "ابدأ بالديمو وخليه يجرب كزبون. ورّيه مسار الاختيار وفتح رسالة واتساب بدل ما تشرح بالكلام فقط."],
             ].map(([question, answer]) => (
-              <article key={question} className="reveal rounded-2xl border border-white/15 p-6">
+              <article key={question} className="rounded-sm border border-white/15 p-6">
                 <h3 className="font-bold text-[#a9beff]">{question}</h3>
                 <p className="mt-4 text-sm leading-7 text-white/65">{answer}</p>
               </article>
             ))}
           </div>
 
-          <div className="mt-12 rounded-2xl bg-primary p-6 sm:flex sm:items-center sm:justify-between sm:gap-8 sm:p-8">
+          <div className="mt-12 rounded-sm bg-primary p-6 sm:flex sm:items-center sm:justify-between sm:gap-8 sm:p-8">
             <div>
               <span className="text-sm text-white/70">شرح مختصر جاهز كبداية</span>
               <p className="mt-3 max-w-3xl text-base font-semibold leading-8">
@@ -370,9 +368,9 @@ export default async function Home({ searchParams }: PageProps<"/">) {
         </div>
       </section>
 
-      <section className="mx-auto grid max-w-7xl gap-8 px-5 py-24 lg:grid-cols-[.8fr_1.2fr] lg:px-8 lg:py-32">
-        <div className="reveal rounded-2xl bg-foreground p-7 text-white sm:p-9">
-          <h2 className="text-3xl font-black tracking-[-.04em]">منو نحتاج؟</h2>
+      <section className="mx-auto grid max-w-6xl gap-8 px-5 py-14 lg:grid-cols-[.8fr_1.2fr] lg:px-8 lg:py-20">
+        <div className="rounded-sm bg-foreground p-7 text-white sm:p-9">
+          <h2 className="text-3xl font-bold tracking-[-.04em]">منو نحتاج؟</h2>
           <div className="mt-8 space-y-5">
             {fit.map((item) => (
               <div key={item} className="flex items-start gap-3 text-sm leading-7 text-white/75">
@@ -382,10 +380,10 @@ export default async function Home({ searchParams }: PageProps<"/">) {
             ))}
           </div>
         </div>
-        <div className="reveal rounded-2xl border border-primary/15 bg-white p-7 sm:p-9">
+        <div className="rounded-sm border border-primary/15 bg-white p-7 sm:p-9">
           <div className="flex items-center gap-3 text-primary">
             <WarningIcon size={26} weight="duotone" />
-            <h2 className="text-2xl font-black">قواعد مهمة قبل التقديم</h2>
+            <h2 className="text-2xl font-bold">قواعد مهمة قبل التقديم</h2>
           </div>
           <div className="mt-7 grid gap-x-8 sm:grid-cols-2">
             {rules.map((rule) => (
@@ -396,10 +394,10 @@ export default async function Home({ searchParams }: PageProps<"/">) {
       </section>
 
       <section id="apply" className="border-y bg-white">
-        <div className="mx-auto grid max-w-7xl gap-14 px-5 py-24 lg:grid-cols-[.72fr_1.28fr] lg:px-8 lg:py-32">
+        <div className="mx-auto grid max-w-6xl gap-14 px-5 py-14 lg:grid-cols-[.72fr_1.28fr] lg:px-8 lg:py-20">
           <div className="lg:sticky lg:top-10 lg:self-start">
             <span className="font-mono text-xs font-semibold text-primary">APPLICATION / 01</span>
-            <h2 className="mt-4 text-4xl font-black tracking-[-.04em] sm:text-5xl">قدّم كمندوب</h2>
+            <h2 className="mt-4 text-3xl font-bold tracking-[-.04em] sm:text-4xl">قدّم كمندوب</h2>
             <p className="mt-5 max-w-md text-sm leading-8 text-muted-foreground">
               عبّي المعلومات بوضوح. نراجع كل طلب ونتواصل ويا الأشخاص المناسبين للمرحلة الجاية.
             </p>
@@ -408,15 +406,15 @@ export default async function Home({ searchParams }: PageProps<"/">) {
               معلوماتك تُستخدم لمراجعة طلب التقديم فقط.
             </div>
           </div>
-          <div className="rounded-2xl border bg-background p-5 sm:p-8 lg:p-10">
+          <div className="rounded-sm border bg-background p-5 sm:p-8 lg:p-10">
             <ApplicationForm initialStatus={initialStatus} />
           </div>
         </div>
       </section>
 
-      <section className="mx-auto max-w-4xl px-5 py-24 lg:py-32">
-        <h2 className="text-center text-4xl font-black tracking-[-.04em]">أسئلة تنسأل هواي</h2>
-        <Accordion className="mt-10 rounded-2xl border bg-white px-5 sm:px-7">
+      <section className="mx-auto max-w-4xl px-5 py-14 lg:py-20">
+        <h2 className="text-center text-3xl font-bold tracking-[-.04em]">أسئلة تنسأل هواي</h2>
+        <Accordion className="mt-10 rounded-sm border bg-white px-5 sm:px-7">
           {faqs.map(([question, answer]) => (
             <AccordionItem key={question} value={question}>
               <AccordionTrigger className="py-6 text-right text-base font-bold">{question}</AccordionTrigger>
@@ -427,8 +425,8 @@ export default async function Home({ searchParams }: PageProps<"/">) {
       </section>
 
       <footer className="border-t">
-        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-5 px-5 py-8 text-sm text-muted-foreground sm:flex-row lg:px-8">
-          <div className="flex items-center gap-3 text-foreground"><Logo /><strong>رابط طلب</strong></div>
+        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-5 px-5 py-8 text-sm text-muted-foreground sm:flex-row lg:px-8">
+          <div className="flex items-center gap-3 text-foreground"><strong>رابط طلب</strong></div>
           <p>فرصة واضحة، قواعد واضحة، وعمولة على النتيجة.</p>
           <span className="font-mono text-xs" dir="ltr">TalabLink © 2026</span>
         </div>
@@ -437,27 +435,16 @@ export default async function Home({ searchParams }: PageProps<"/">) {
   );
 }
 
-function Logo() {
+function CommissionExample() {
   return (
-    <span className="relative grid size-9 place-items-center rounded-xl bg-primary text-white" aria-hidden="true">
-      <LinkSimpleIcon size={20} weight="bold" />
-    </span>
-  );
-}
-
-function CatalogPreview() {
-  return (
-    <figure className="hero-enter mx-auto w-full max-w-lg">
-      <div className="relative aspect-[5/4] overflow-hidden rounded-lg">
-        <Image src="/menu.png" alt="وجبة دجاج مشوي مع رز من المنيو التجريبي" fill sizes="(max-width: 600px) 90vw, 512px" className="object-cover" />
-      </div>
-      <figcaption className="flex items-center justify-between gap-4 border-b py-4">
-        <div>
-          <p className="text-sm text-muted-foreground">مثال من كتالوگ مطعم</p>
-          <strong className="text-lg">دجاج مشوي بالزعفران</strong>
-        </div>
-        <span className="font-bold">١٨٬٠٠٠ د.ع</span>
-      </figcaption>
+    <figure className="w-full border-y-2 border-foreground py-6">
+      <figcaption className="mb-7 font-bold">مثال على عمولة أسبوع واحد</figcaption>
+      <dl className="divide-y border-y">
+        <div className="flex justify-between py-4"><dt>اشتراكات مؤكدة</dt><dd>٣ محلات</dd></div>
+        <div className="flex justify-between py-4"><dt>العمولة لكل محل</dt><dd>١٠٬٠٠٠ د.ع</dd></div>
+        <div className="flex items-baseline justify-between py-4 font-bold"><dt>المجموع</dt><dd className="text-3xl text-primary">٣٠٬٠٠٠ د.ع</dd></div>
+      </dl>
+      <p className="mt-4 text-sm text-muted-foreground">هذا مثال للحساب. عمولتك تعتمد على عدد الاشتراكات المدفوعة والمؤكدة.</p>
     </figure>
   );
 }
